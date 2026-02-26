@@ -1,0 +1,76 @@
+% ============================================================
+% Organizational Health Screening Instrument -- LaTeX Preamble
+% ============================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper, margin=1in, top=0.85in, bottom=0.85in]{geometry}
+
+% Tables
+\usepackage[table]{xcolor}      % \rowcolor, \cellcolor; must load before other table pkgs
+\usepackage{array}              % extended column specs
+\usepackage{booktabs}           % \toprule, \midrule, \bottomrule
+\usepackage{longtable}          % tables that span pages (revision notes)
+\usepackage{ragged2e}           % \RaggedRight in p{} columns
+\usepackage{multirow}
+
+% Math / symbols
+\usepackage{amssymb}            % \bigcirc for survey bubbles
+
+% Typography
+\usepackage{microtype}
+\usepackage{parskip}            % space between paragraphs, no indent
+
+% Headers / sections
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+% PDF metadata
+\usepackage[hidelinks, pdfusetitle]{hyperref}
+
+% ---- Colors -------------------------------------------------------
+\definecolor{sectionblue}{RGB}{31, 73, 125}    % dark navy for table headers
+\definecolor{rowgray}{RGB}{242, 242, 242}       % alternating row shading
+\definecolor{rulegray}{RGB}{180, 180, 180}      % table rule colour
+
+% ---- Column types -------------------------------------------------
+% Item text column (left-aligned, ragged right)
+\newcolumntype{I}{>{\RaggedRight\arraybackslash}p{2.30in}}
+% Response bubble column (centered)
+\newcolumntype{O}{>{\centering\arraybackslash}p{0.85in}}
+
+% ---- Survey convenience commands ----------------------------------
+\newcommand{\bub}{$\bigcirc$}
+
+% Shared header row macro for screening tables (Q1--Q7)
+% Usage: \screeningheader
+\newcommand{\screeningheader}{%
+  \rowcolor{sectionblue}%
+  \textcolor{white}{\small\bfseries Item} &
+  \textcolor{white}{\small\bfseries Not at All} &
+  \textcolor{white}{\small\bfseries Rarely} &
+  \textcolor{white}{\small\bfseries Sometimes} &
+  \textcolor{white}{\small\bfseries Nearly Always} \\%
+}
+
+% Section heading command
+\newcommand{\qheading}[2]{%
+  \noindent{\large\bfseries\color{sectionblue}#1\quad#2}\par
+  \vspace{0.3em}%
+}
+
+% ---- Table spacing ------------------------------------------------
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.55}
+
+% ---- Page style ---------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Organizational Health Screening Instrument --- v2}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---- Section style ------------------------------------------------
+\titleformat{\section}{\large\bfseries\color{sectionblue}}{}{0pt}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{sectionblue}}{}{0pt}{}
